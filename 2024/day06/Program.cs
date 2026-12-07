@@ -16,6 +16,18 @@ void Part1(string filename)
   Console.WriteLine($"Part 1 - total visited locations: {totalVisitedLocations}");
 }
 
+void Part2(string filename)
+{
+  var lines = File.ReadAllLines(filename);
+  var mapReader = new CharMapReader(lines);
+
+  var map = mapReader.GetMap();
+  var startPosition = mapReader.FindSymbol('^');
+  var totalVisitedLocations = TraverseMap(startPosition, map) + 1;
+
+  Console.WriteLine($"Part 2 - total visited locations: {totalVisitedLocations}");
+}
+
 int TraverseMap((int x, int y) startPosition, char[,] map)
 {
   var uniquePositions = new HashSet<(int , int)>();
